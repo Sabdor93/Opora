@@ -1,12 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1428">
-  <meta name="description" content="Опора — приложение для организации задач, работы с персоналом и планирования рабочих процессов на iPhone и Mac.">
-  <title>Опора — Организуйте работу по-своему</title>
+  <meta name="description" content="«Опора» — бесплатный рабочий помощник для iPhone и iPad. Задачи, персонал, календарь и графики смен. Доступно в App Store России, Казахстана и Беларуси.">
+  <title>Опора — рабочий помощник для iPhone и iPad</title>
+  <link rel="canonical" href="https://sabdor93.github.io/Opora/">
 
   <style>
     :root {
@@ -90,6 +90,9 @@
     }
 
     nav a:hover, a:hover { color: var(--blue); }
+    a:focus-visible { outline: 2px solid #b4d7ff; outline-offset: 4px; border-radius: 4px; }
+    .skip-link { position: absolute; left: 16px; top: 8px; z-index: 20; transform: translateY(-180%); background: var(--blue); color: #07152b; padding: 8px 14px; }
+    .skip-link:focus { transform: none; }
 
     .hero {
       padding: 110px 0 100px;
@@ -149,6 +152,10 @@
       transition: transform .2s;
     }
 
+    .store-regions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+    .store-regions a { color: #b4d7ff; text-decoration: underline; text-underline-offset: 4px; padding: 3px 0; }
+    .mac-status { border-left: 2px solid var(--blue); padding-left: 12px; max-width: 470px; margin: 20px 0 0; color: var(--muted); font-size: 14px; }
+    .mac-status strong { color: var(--text); }
     .button:hover {
       color: #07152b;
       transform: translateY(-2px);
@@ -331,7 +338,15 @@
       .hero { padding: 65px 0; }
       .hero-grid { grid-template-columns: 1fr; gap: 38px; }
       .cards { grid-template-columns: 1fr; }
-      section { padding: 55px 0; }
+      section { padding: 55px 0; scroll-margin-top: 136px; }
+      .hero-grid > * { min-width: 0; }
+    }
+
+    @media(max-width: 420px) {
+      header { position: static; }
+      .hero { padding: 44px 0 52px; }
+      section { scroll-margin-top: 16px; }
+      .actions .button { width: 100%; text-align: center; }
     }
 
     @media(prefers-reduced-motion: reduce) {
@@ -342,6 +357,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <header>
     <div class="container navigation">
@@ -354,18 +370,18 @@
         <a href="#about">О приложении</a>
         <a href="#features">Возможности</a>
         <a href="support/">Поддержка</a>
-        <a href="#privacy">Конфиденциальность</a>
+        <a href="privacy/">Конфиденциальность</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
     <div class="hero" id="home">
       <div class="container hero-grid">
 
         <div>
-          <span class="eyebrow">В разработке · iPhone и Mac</span>
+          <span class="eyebrow">В App Store с <time datetime="2026-12-14">14 декабря 2026 года</time></span>
 
           <h1>
             Рабочие процессы.<br>
@@ -373,18 +389,21 @@
           </h1>
 
           <p class="lead">
-            Опора — приложение для организации задач,
-            планирования мероприятий и работы с персоналом.
-            Всё необходимое для повседневной работы
-            в едином пространстве.
+            «Опора» помогает вести задачи, персонал, графики смен и рабочий календарь в одном месте.
+            Бесплатно на iPhone и iPad, без регистрации и подписки в текущей версии.
           </p>
 
           <div class="actions">
-            <a href="#features" class="button">Возможности Опоры</a>
-           <a href="support/" class="button secondary">
-              Связаться с разработчиком
-            </a>
+            <a href="https://apps.apple.com/ru/app/id6825244931" class="button" aria-label="Скачать «Опору» в российском App Store">Скачать в App Store</a>
+            <a href="#features" class="button secondary">Возможности Опоры</a>
           </div>
+          <div class="store-regions" aria-label="Региональные витрины App Store">
+            <span>Выберите витрину:</span>
+            <a href="https://apps.apple.com/ru/app/id6825244931">Россия</a>
+            <a href="https://apps.apple.com/kz/app/id6825244931">Казахстан</a>
+            <a href="https://apps.apple.com/by/app/id6825244931">Беларусь</a>
+          </div>
+          <p class="mac-status"><strong>Версия для Mac пока не вышла.</strong> Её выпуск рассматривается отдельно с Apple.</p>
         </div>
 
         <div class="preview">
@@ -438,17 +457,11 @@
         <h2>Больше порядка. Меньше рутины.</h2>
 
         <p class="section-desc">
-          Опора создаётся как инструмент для тех,
-          кому ежедневно приходится управлять задачами,
-          планировать работы, учитывать мероприятия
-          и держать в поле зрения большое количество
-          рабочей информации.
+          «Опора» подойдёт тем, кто планирует работу команды, ведёт графики или отслеживает сроки инструктажей и проверок знаний. Приложение начиналось с задач энергетиков, но пользоваться им можно в любой организации или для личных рабочих задач.
         </p>
 
         <p class="section-desc">
-          Основное внимание уделяется понятному интерфейсу,
-          взаимосвязи рабочих данных и удобной работе
-          на устройствах Apple.
+          На главном экране видно, что запланировано и что требует внимания. Для начала работы не нужен аккаунт.
         </p>
       </div>
     </section>
@@ -459,67 +472,51 @@
         <h2>Инструменты для ежедневной работы</h2>
 
         <p class="section-desc">
-          Ниже представлены основные направления
-          развития приложения.
-          Функциональность продолжает дорабатываться.
+          Возможности версии для iPhone и iPad, которая уже доступна в App Store.
         </p>
 
         <div class="cards">
-
           <div class="card">
             <div class="card-icon" aria-hidden="true">☑</div>
-            <h3>Задачи и поручения</h3>
-            <p>
-              Планирование работ, подзадачи,
-              приоритеты, сроки и контроль выполнения.
-            </p>
+            <h3>Задачи и работа бригады</h3>
+            <p>Создавайте обычные задачи и работы для бригады, добавляйте подзадачи, назначайте исполнителей и следите за сроками.</p>
           </div>
 
           <div class="card">
             <div class="card-icon" aria-hidden="true">♙</div>
+            <h3>Карточки сотрудников</h3>
+            <p>Ведите сведения о сотрудниках, отмечайте отсутствия и отслеживайте сроки проверок знаний.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">◎</div>
             <h3>Работа с персоналом</h3>
-            <p>
-              Сотрудники, отсутствия,
-              проверки знаний и мероприятия.
-            </p>
+            <p>Настраивайте виды и периодичность инструктажей и других мероприятий. Напоминания помогут не пропустить срок.</p>
           </div>
 
           <div class="card">
             <div class="card-icon" aria-hidden="true">▦</div>
-            <h3>Планирование</h3>
-            <p>
-              Календарь, рабочие события
-              и организация производственных процессов.
-            </p>
+            <h3>Календарь</h3>
+            <p>Смотрите задачи со сроками и рабочие мероприятия в одном календаре.</p>
           </div>
 
           <div class="card">
             <div class="card-icon" aria-hidden="true">◷</div>
             <h3>Графики сменности</h3>
-            <p>
-              Планирование смен, учёт отсутствий
-              и работа с заменами сотрудников.
-            </p>
+            <p>Планируйте смены, учитывайте отсутствия и отмечайте замены.</p>
           </div>
 
           <div class="card">
             <div class="card-icon" aria-hidden="true">▤</div>
-            <h3>История и учёт</h3>
-            <p>
-              Систематизация записей и доступ
-              к необходимой рабочей информации.
-            </p>
+            <h3>Рабочее время</h3>
+            <p>Фиксируйте фактически отработанное время и возвращайтесь к записям за прошлые периоды.</p>
           </div>
 
           <div class="card">
-            <div class="card-icon" aria-hidden="true">⌘</div>
-            <h3>iPhone и Mac</h3>
-            <p>
-              Единый подход к работе с приложением
-              на мобильном устройстве и компьютере.
-            </p>
+            <div class="card-icon" aria-hidden="true">↺</div>
+            <h3>Резервные копии</h3>
+            <p>Создавайте резервные копии и восстанавливайте данные при необходимости.</p>
           </div>
-
         </div>
       </div>
     </section>
@@ -564,10 +561,7 @@
         <h2>Ответственное отношение к данным</h2>
 
         <p class="section-desc">
-          При разработке Опоры особое внимание
-          уделяется хранению пользовательских данных,
-          механизмам резервного копирования
-          и синхронизации между устройствами.
+          Данные приложения хранятся на устройстве. Подробности о хранении, резервных копиях и обмене с совместимой версией для Mac описаны в политике конфиденциальности.
         </p>
         
 
@@ -601,9 +595,10 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 Опора. Проект находится в разработке.</span>
-      <span>iOS · macOS</span>
-      <a href="mailto:Opora_app@bk.ru">Поддержка</a>
+      <span>© 2026 «Опора»</span>
+      <span>Доступно для iPhone и iPad</span>
+      <a href="support/">Поддержка</a>
+      <a href="privacy/">Конфиденциальность</a>
     </div>
   </footer>
 
